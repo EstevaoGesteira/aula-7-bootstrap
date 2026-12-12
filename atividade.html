@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entre no universo de Warframe, uma aventura sci-fi gratuita cheia de ação, exploração e personagens únicos.">
+    <title>Warframe — O universo é seu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --wf-bg: #080b0d;
+            --wf-surface: #10161a;
+            --wf-surface-light: #162126;
+            --wf-text: #f4f7f8;
+            --wf-muted: #9aa7ad;
+            --wf-accent: #93c7bd;
+            --wf-accent-bright: #b5efe3;
+            --wf-line: rgba(183, 218, 212, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--wf-bg);
+            color: var(--wf-text);
+            font-family: "Inter", sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .navbar-brand,
+        .display-number {
+            font-family: "Rajdhani", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            padding: 1rem 0;
+            background: rgba(8, 11, 13, 0.82);
+            border-bottom: 1px solid var(--wf-line);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .navbar-brand {
+            color: var(--wf-text);
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .navbar-brand span {
+            color: var(--wf-accent);
+        }
+
+        .nav-link {
+            color: #bdc7ca;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 1rem !important;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--wf-accent-bright);
+        }
+
+        .navbar-toggler {
+            border-color: var(--wf-line);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 8rem 0 5rem;
+            background:
+                radial-gradient(circle at 78% 42%, rgba(147, 199, 189, 0.16), transparent 26%),
+                linear-gradient(90deg, #080b0d 0%, rgba(8, 11, 13, 0.96) 44%, rgba(8, 11, 13, 0.35) 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(183, 218, 212, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(183, 218, 212, 0.035) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: linear-gradient(to right, black, transparent 75%);
+            pointer-events: none;
+        }
+
+        .hero-media {
+            position: absolute;
+            inset: 0 0 0 40%;
+            z-index: 0;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.82;
+            filter: saturate(0.72) contrast(1.06);
+        }
+
+        .hero-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, var(--wf-bg) 0%, rgba(8, 11, 13, 0.2) 42%, rgba(8, 11, 13, 0.35) 100%),
+                linear-gradient(0deg, var(--wf-bg) 0%, transparent 32%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            color: var(--wf-accent-bright);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 2.5rem;
+            height: 1px;
+            background: var(--wf-accent);
+        }
+
+        .hero h1 {
+            max-width: 780px;
+            margin-bottom: 1.4rem;
+            font-size: clamp(4.2rem, 9vw, 8.2rem);
+            font-weight: 700;
+            line-height: 0.82;
+            letter-spacing: -0.045em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(181, 239, 227, 0.72);
+        }
+
+        .hero-copy {
+            max-width: 620px;
+            color: #b8c2c5;
+            font-size: clamp(1rem, 1.6vw, 1.15rem);
+            line-height: 1.75;
+        }
+
+        .btn-wf {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            border: 1px solid var(--wf-accent);
+            border-radius: 0;
+            padding: 0.9rem 1.45rem;
+            background: var(--wf-accent);
+            color: #09100f;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-wf:hover {
+            transform: translateY(-2px);
+            background: var(--wf-accent-bright);
+            color: #09100f;
+        }
+
+        .btn-wf-outline {
+            background: transparent;
+            color: var(--wf-text);
+        }
+
+        .btn-wf-outline:hover {
+            background: var(--wf-accent);
+            color: #09100f;
+        }
+
+        .section {
+            padding: 6.5rem 0;
+        }
+
+        .section-label {
+            color: var(--wf-accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            max-width: 760px;
+            margin: 0.7rem 0 1.2rem;
+            font-size: clamp(2.6rem, 5vw, 4.8rem);
+            line-height: 0.95;
+            text-transform: uppercase;
+        }
+
+        .section-copy {
+            max-width: 620px;
+            color: var(--wf-muted);
+            line-height: 1.75;
+        }
+
+        .feature-card {
+            position: relative;
+            height: 100%;
+            padding: 2.2rem;
+            overflow: hidden;
+            background: linear-gradient(145deg, var(--wf-surface-light), var(--wf-surface));
+            border: 1px solid var(--wf-line);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(181, 239, 227, 0.42);
+        }
+
+        .feature-card::after {
+            content: "";
+            position: absolute;
+            right: -2.5rem;
+            bottom: -3.5rem;
+            width: 9rem;
+            height: 9rem;
+            border: 1px solid rgba(181, 239, 227, 0.12);
+            transform: rotate(45deg);
+        }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 3.2rem;
+            height: 3.2rem;
+            margin-bottom: 2.2rem;
+            background: rgba(147, 199, 189, 0.11);
+            color: var(--wf-accent-bright);
+            font-size: 1.35rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.85rem;
+            font-size: 1.65rem;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: var(--wf-muted);
+            line-height: 1.7;
+        }
+
+        .story {
+            position: relative;
+            background: #0c1114;
+            border-top: 1px solid var(--wf-line);
+            border-bottom: 1px solid var(--wf-line);
+        }
+
+        .story-image {
+            height: 100%;
+            min-height: 520px;
+            overflow: hidden;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(0.75) contrast(1.05);
+        }
+
+        .story-content {
+            padding: clamp(3rem, 8vw, 6.5rem);
+        }
+
+        .stat {
+            padding: 1.4rem 0;
+            border-top: 1px solid var(--wf-line);
+        }
+
+        .display-number {
+            color: var(--wf-accent-bright);
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat span {
+            display: block;
+            margin-top: 0.35rem;
+            color: var(--wf-muted);
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .cta {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 50% 100%, rgba(147, 199, 189, 0.18), transparent 50%),
+                #0a0e10;
+        }
+
+        .cta::before {
+            content: "WARFRAME";
+            position: absolute;
+            left: 50%;
+            bottom: -0.26em;
+            transform: translateX(-50%);
+            color: rgba(181, 239, 227, 0.025);
+            font-family: "Rajdhani", sans-serif;
+            font-size: clamp(8rem, 24vw, 22rem);
+            font-weight: 700;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            padding: 2.2rem 0;
+            background: #060809;
+            color: #758187;
+            border-top: 1px solid var(--wf-line);
+            font-size: 0.82rem;
+        }
+
+        .footer-brand {
+            color: var(--wf-text);
+            font-family: "Rajdhani", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 991.98px) {
+            .hero {
+                min-height: auto;
+                padding-top: 10rem;
+                background: linear-gradient(180deg, rgba(8, 11, 13, 0.25), var(--wf-bg) 78%);
+            }
+
+            .hero-media {
+                inset: 0;
+                opacity: 0.42;
+            }
+
+            .hero-media::after {
+                background: linear-gradient(180deg, rgba(8, 11, 13, 0.35), var(--wf-bg) 88%);
+            }
+
+            .navbar-collapse {
+                padding-top: 1rem;
+            }
+
+            .story-image {
+                min-height: 420px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero {
+                padding-top: 8.5rem;
+            }
+
+            .hero h1 {
+                font-size: clamp(3.6rem, 18vw, 5.2rem);
+            }
+
+            .section {
+                padding: 4.5rem 0;
+            }
+
+            .feature-card {
+                padding: 1.7rem;
+            }
+
+            .story-content {
+                padding: 3.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Navegação principal">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">War<span>frame</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#universo">Universo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn-wf" href="#jogar">Jogar grátis <i class="bi bi-arrow-right"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-media">
+                <img src="https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/mainframe/dynamic-config/tau-footer-nav/44/conversions/5a151c08-2108-465b-a76f-23f05c1ff1d2-webp.webp" alt="Warframe em combate">
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="eyebrow">Aventura sci-fi gratuita</div>
+                    <h1>O universo <span>é seu.</span></h1>
+                    <p class="hero-copy">Desperte como um Warframe, domine o poder de antigos guerreiros e explore um sistema solar em constante expansão. Sua jornada começa agora.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a class="btn-wf" href="#jogar">Começar a jogar <i class="bi bi-play-fill"></i></a>
+                        <a class="btn-wf btn-wf-outline" href="#universo">Descobrir o universo</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="universo">
+            <div class="container">
+                <div class="row align-items-end g-4 mb-5">
+                    <div class="col-lg-8">
+                        <span class="section-label">Forjado para a ação</span>
+                        <h2 class="section-title">Mais que um jogo. Um universo vivo.</h2>
+                    </div>
+                    <div class="col-lg-4">
+                        <p class="section-copy mb-0">Viaje por mundos únicos, construa seu arsenal e encontre seu próprio caminho em uma experiência que nunca para de evoluir.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-xl-4">
+                        <article class="feature-card">
+                            <div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                            <h3>Movimento fluido</h3>
+                            <p>Corra pelas paredes, deslize pelo terreno e encadeie ataques em um sistema de movimento rápido e preciso.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <article class="feature-card">
+                            <div class="feature-icon"><i class="bi bi-shield-shaded"></i></div>
+                            <h3>Seu Warframe</h3>
+                            <p>Escolha, personalize e aprimore guerreiros com habilidades únicas para criar um estilo totalmente seu.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <article class="feature-card">
+                            <div class="feature-icon"><i class="bi bi-stars"></i></div>
+                            <h3>Um mundo em expansão</h3>
+                            <p>Explore planetas, missões e histórias novas em uma jornada construída para acompanhar sua evolução.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story" id="experiencia">
+            <div class="container-fluid">
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-lg-6">
+                        <div class="story-image">
+                            <img src="https://www-static.warframe.com/uploads/thumbnails/d4940c6cab0ad90994427983cc628371_1600x900.jpg" alt="Cena do universo Warframe">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-flex align-items-center">
+                        <div class="story-content">
+                            <span class="section-label">Desperte seu poder</span>
+                            <h2 class="section-title">Construa sua própria legenda.</h2>
+                            <p class="section-copy">Nenhuma jornada é igual à outra. Combine habilidades, armas e modos de jogo para enfrentar ameaças em qualquer parte do sistema solar.</p>
+                            <div class="row mt-5">
+                                <div class="col-6">
+                                    <div class="stat">
+                                        <div class="display-number">50+</div>
+                                        <span>Warframes</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat">
+                                        <div class="display-number">∞</div>
+                                        <span>Possibilidades</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cta" id="jogar">
+            <div class="container">
+                <div class="cta-content text-center">
+                    <span class="section-label">Seu destino aguarda</span>
+                    <h2 class="section-title mx-auto">Entre no universo.<br>Escreva sua história.</h2>
+                    <p class="section-copy mx-auto">Baixe gratuitamente e comece sua jornada pelo sistema solar.</p>
+                    <a class="btn-wf mt-3" href="https://www.warframe.com/" target="_blank" rel="noopener noreferrer">Jogar agora <i class="bi bi-box-arrow-up-right"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div class="footer-brand">Warframe</div>
+                <p class="mb-0">Uma experiência de ação e exploração sci-fi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
